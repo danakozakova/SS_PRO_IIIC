@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_05 — Iterácia 3: Odolnosť, množstvá a ukážkové PDF</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .info, .warn, .zadanie { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_05</strong>
+    <a href="09_04_iteracia2_interaktivny_vyber_zadanie.html">← 09_04</a>
+    <span class="nav-sep">|</span>
+    <a href="#poziadavky">1. Čo zadať agentovi</a>
+    <a href="#stres">2. „Rozbi“ vlastný program</a>
+    <a href="#bonus">3. Výhľad</a>
+    <span class="nav-sep">|</span>
+    <a href="09_06_code_review_rozbor_zadanie.html">Ďalej: 09_06 →</a>
+  </nav>
+
+  <main>
+    <section id="poziadavky">
+      <h1>Zadanie 09_05 — Iterácia 3: Odolnosť, množstvá a ukážkové PDF</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 5 zo 6</span>
+      </p>
+      <p>Požiadaj agenta <strong>vlastnými slovami</strong> o tieto vylepšenia:</p>
+      <ul>
+        <li><strong>Validácia vstupov (odolnosť):</strong> ak používateľ zadá neexistujúce číslo položky (napr. <code>99</code>), prázdny výber, text namiesto čísla (<code>abc</code>) alebo zľavu mimo <code>0–50 %</code>, program nesmie spadnúť (žiadny <code>ValueError</code>) — slušne vypíše chybu a opýta sa znova.</li>
+        <li><strong>Množstvá položiek:</strong> pri každej vybranej položke sa program opýta na počet kusov/jednotiek (stlačenie Enter = predvolene <code>1</code>; kladné celé číslo).</li>
+        <li><strong>Rozšírená tabuľka v PDF:</strong> doplň stĺpce <em>Množstvo</em> (<code>Mn.</code>) a <em>Spolu bez DPH</em> (cena/j. × množstvo), uprav šírky stĺpcov tak, aby sa všetko pekne zmestilo na šírku A4.</li>
+        <li><strong>Ukážkové PDF na GitHub:</strong> vygeneruj jedno reprezentatívne PDF do <code>outputs/ukazka_ponuky.pdf</code> (aspoň 3 položky s rôznymi množstvami a zľavou 10 %), aby bolo viditeľné priamo v repozitári.</li>
+        <li><strong>Dokumentácia:</strong> aktualizuj <code>README.md</code> a zapíš <strong>Iteráciu 3</strong> do <code>CHANGELOG.md</code>.</li>
+      </ul>
+    </section>
+
+    <section id="stres">
+      <h2>2. Otestuj odolnosť („pokús sa program rozbiť“)</h2>
+      <div class="zadanie">
+        Spusti <code>vygeneruj_ponuku.py</code> v termináli a zámerne zadaj zlé vstupy:
+        <ol>
+          <li>Pri výbere položiek skús stlačiť prázdny <code>Enter</code>, potom napíš <code>ahoj</code>, potom <code>999</code> — program musí prežiť a pýtať sa ďalej.</li>
+          <li>Pri množstve skús <code>0</code> alebo <code>-2</code> — program ťa musí zastaviť.</li>
+          <li>Pri zľave skús <code>-5</code> alebo <code>80</code> — program musí trvať na rozsahu <code>0–50 %</code>.</li>
+          <li>Nakoniec zadaj platné hodnoty, otvor PDF v <code>outputs/</code> a over, že násobenie <code>množstvo × cena</code> aj šírky stĺpcov sedia.</li>
+        </ol>
+      </div>
+      <div class="warn">
+        <strong>Commit &amp; push Iterácie 3:</strong> uisti sa, že <code>outputs/ukazka_ponuky.pdf</code> je v repozitári a urob commit so správou
+        <code>iteracia 3: validacia vstupov, mnozstva a ukazkove PDF</code>.
+      </div>
+    </section>
+
+    <section id="bonus">
+      <h2>3. Výhľad pre najrýchlejších (dávkové spracovanie)</h2>
+      <div class="info">
+        <strong>Kam sa dá aplikácia posunúť nabudúce:</strong><br>
+        Ak by si potreboval generovať ponuky alebo faktúry hromadne bez ručného vyťukovania v termináli,
+        dá sa pridať priečinok <code>TO_BE_PROCESSED/</code> — skript vždy skontroluje, aké nové požiadavky v ňom čakajú,
+        vygeneruje z nich PDF do <code>outputs/</code> a spracovaný vstupný súbor automaticky presunie do priečinka <code>GENERATED/</code>.
+      </div>
+      <div class="pager">
+        <a href="09_04_iteracia2_interaktivny_vyber_zadanie.html">← 09_04</a>
+        <a href="09_06_code_review_rozbor_zadanie.html">Ďalšia hodina: 09_06 — Code review bez AI →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

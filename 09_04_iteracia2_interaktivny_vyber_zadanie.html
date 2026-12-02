@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_04 — Iterácia 2: Interaktívny výber v termináli</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .warn, .zadanie { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_04</strong>
+    <a href="09_03_iteracia1_staticke_pdf_zadanie.html">← 09_03</a>
+    <span class="nav-sep">|</span>
+    <a href="#poziadavky">1. Čo zadať agentovi</a>
+    <a href="#test">2. Testovanie &amp; výpočet</a>
+    <a href="#commit">3. Commit &amp; push</a>
+    <span class="nav-sep">|</span>
+    <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">Ďalej: 09_05 →</a>
+  </nav>
+
+  <main>
+    <section id="poziadavky">
+      <h1>Zadanie 09_04 — Iterácia 2: Interaktívny výber v termináli</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 4 zo 6</span>
+      </p>
+      <p>Požiadaj agenta <strong>vlastnými slovami</strong> o rozšírenie existujúceho <code>vygeneruj_ponuku.py</code> o funkciu <code>vyber_ponuku(cennik)</code>:</p>
+      <ul>
+        <li><strong>Výpis cenníka:</strong> po spustení vypíše prehľadný očíslovaný zoznam položiek z <code>inputs/cennik.csv</code> (číslo, kategória, názov, cena bez DPH, jednotka).</li>
+        <li><strong>Výber položiek:</strong> cez <code>input()</code> sa opýta na čísla položiek oddelené čiarkou (napr. <code>1, 3, 5</code>).</li>
+        <li><strong>Zľava:</strong> cez <code>input()</code> sa opýta na výšku zľavy v <code>%</code> (po stlačení Enter bez čísla použije <code>0 %</code>).</li>
+        <li><strong>Zákazník a oslovenie:</strong> cez <code>input()</code> sa opýta na názov/firmu zákazníka a jeho oslovenie (napr. <em>Vážený pán Novák</em>).</li>
+        <li><strong>Výstupný súbor:</strong> vygeneruje PDF do <code>outputs/ponuka_&lt;bezpecny_nazov_zakaznika&gt;.pdf</code> (bez diakritiky a medzier v názve súboru), kde budú <strong>len vybrané položky</strong>, správne oslovenie a prepočítaný súhrn (<em>Medzisúčet bez DPH → Zľava → Po zľave bez DPH → DPH → CELKOM S DPH</em>).</li>
+        <li><strong>Dokumentácia:</strong> aktualizuje <code>README.md</code> (doplní návod na interaktívne spustenie) a zapíše <strong>Iteráciu 2</strong> do <code>CHANGELOG.md</code>.</li>
+      </ul>
+    </section>
+
+    <section id="test">
+      <h2>2. Testovanie v termináli a kontrola matematiky</h2>
+      <div class="zadanie">
+        Otestuj program <strong>sám v termináli</strong>:
+        <ol>
+          <li>Spusti <code>vygeneruj_ponuku.py</code> (tlačidlom ▶ vo VS Code alebo príkazom v termináli).</li>
+          <li><strong>Test 1 (so zľavou):</strong> vyber 3 položky, zadaj zľavu <code>10 %</code>, zadaj firmu aj oslovenie s diakritikou. Otvor výsledné PDF a <strong>na kalkulačke over</strong> medzisúčet, 10 % zľavu, DPH aj celkovú sumu.</li>
+          <li><strong>Test 2 (bez zľavy):</strong> spusti skript druhýkrát, stlač len <code>Enter</code> pri zľave (<code>0 %</code>) a over, že PDF vyzerá čisto.</li>
+        </ol>
+      </div>
+      <div class="warn">
+        <strong>Ak si našiel chybu:</strong> popíš agentovi presne, čo si zadal a čo vyšlo zle (napr. <em>„Pri zľave 10 % sa DPH vypočítalo z ceny pred zľavou namiesto z ceny po zľave — oprav to a zapíš do CHANGELOG.md.“</em>).
+      </div>
+    </section>
+
+    <section id="commit">
+      <h2>3. Uloženie Iterácie 2 na GitHub</h2>
+      <ul>
+        <li>Pozri si v <em>Source Control</em> vo VS Code (<em>diff</em>), ktoré riadky agent v <code>vygeneruj_ponuku.py</code> pridal a zmenil.</li>
+        <li>Urob <strong>commit &amp; push</strong> so správou: <code>iteracia 2: interaktivny vyber poloziek, zlavy a oslovenia</code>.</li>
+      </ul>
+      <div class="pager">
+        <a href="09_03_iteracia1_staticke_pdf_zadanie.html">← 09_03</a>
+        <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">Ďalšia hodina: 09_05 — Iterácia 3 →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

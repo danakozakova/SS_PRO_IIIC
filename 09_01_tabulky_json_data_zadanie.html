@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_01 — Príprava štruktúry a vlastných dát</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    h3 { color: #1e1b4b; font-size: 1.06rem; margin-top: 20px; margin-bottom: 8px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .info, .zadanie { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-family: "Cascadia Code", "Fira Code", Consolas, monospace; font-size: 0.88rem; line-height: 1.5; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_01</strong>
+    <a href="#kroky">1. Založenie projektu</a>
+    <a href="#vzory">2. Vzory dát</a>
+    <a href="#kontrola">3. Kontrola</a>
+    <span class="nav-sep">|</span>
+    <a href="09_02_vscode_github_verzovanie_zadanie.html">Ďalej: 09_02 →</a>
+  </nav>
+
+  <main>
+    <section id="kroky">
+      <h1>Zadanie 09_01 — Založenie projektu a vlastné dáta</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 1 zo 6</span>
+      </p>
+      <div class="zadanie">
+        <ol>
+          <li>Vytvor priečinok <code>ponukovy-list</code> a v ňom podpriečinky <code>inputs</code> a <code>outputs</code>.</li>
+          <li>Otvor celý priečinok <code>ponukovy-list</code> vo <strong>VS Code</strong> (<em>File → Open Folder…</em>).</li>
+          <li>Skopíruj pripravený súbor <code>logo.png</code> do <code>inputs/logo.png</code> <em>(logom sa dnes nezaoberáme — keď si neskôr vytvoríš vlastné, len tento súbor prepíšeš)</em>.</li>
+          <li>Vymysli si vlastnú fiktívnu firmu (napr. IT štúdio, požičovňa bicyklov, autoservis, grafické štúdio, catering…) a vytvor súbory <code>inputs/firma.json</code> a <code>inputs/cennik.csv</code> podľa povinných vzorov nižšie.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="vzory">
+      <h2>2. Povinné vzory vstupných súborov</h2>
+      <h3><code>inputs/firma.json</code> — šablóna (kľúče zachovaj presne, hodnoty prepíš na svoje)</h3>
+      <pre><code>{
+  "nazov": "Doplň názov svojej firmy s. r. o.",
+  "adresa": "Ulica 123, 027 44 Tvrdošín",
+  "ico": "54 123 456",
+  "kontakt": "ponuky@firma.sk | +421 900 123 456 | www.firma.sk",
+  "sadzba_dph": 23,
+  "platnost_dni": 14,
+  "uvodna_veta": "Ďakujeme za Váš záujem. Na základe Vašej požiadavky Vám zasielame cenovú ponuku.",
+  "zaverecna_poznamka": "Ceny sú uvedené v EUR. V prípade otázok nás neváhajte kontaktovať."
+}</code></pre>
+
+      <h3><code>inputs/cennik.csv</code> — 2-riadkový vzor (doplň min. 4–6 vlastných položiek)</h3>
+      <pre><code>kategoria,nazov,popis,jednotka,cena_bez_dph
+Web,Jednostránkový web,Návrh a nakódovanie modernej prezentačnej stránky vrátane responzívneho zobrazenia pre mobily.,ks,420.00
+Školenie,Individuálna konzultácia,Praktické zaškolenie k správe webu alebo práci s AI nástrojmi (online aj osobne).,hod,45.00</code></pre>
+    </section>
+
+    <section id="kontrola">
+      <h2>3. Kontrola na záver 1. hodiny</h2>
+      <div class="info">
+        <ul>
+          <li>Máš v <code>inputs/</code> presne 3 súbory: <code>firma.json</code>, <code>cennik.csv</code>, <code>logo.png</code>?</li>
+          <li>Použil si v <code>cennik.csv</code> slovenskú diakritiku a aspoň pri 2 položkách dlhší popis (na test zalamovania)?</li>
+          <li>Ak je v popise čiarka (<code>,</code>), je celý popis v úvodzovkách <code>"..."</code>?</li>
+          <li>Nemáš v <code>firma.json</code> červenú vlnovku vo VS Code (chybnú čiarku alebo chýbajúce úvodzovky)?</li>
+        </ul>
+      </div>
+      <div class="pager">
+        <span></span>
+        <a href="09_02_vscode_github_verzovanie_zadanie.html">Ďalšia hodina: 09_02 — Verzovanie a GitHub →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_02 — Napojenie VS Code na GitHub a prvý commit</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    h3 { color: #1e1b4b; font-size: 1.06rem; margin-top: 20px; margin-bottom: 8px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .warn, .zadanie, .good { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    .good { background: #f0fdf4; border-left: 4px solid #16a34a; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-family: "Cascadia Code", "Fira Code", Consolas, monospace; font-size: 0.88rem; line-height: 1.5; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_02</strong>
+    <a href="09_01_tabulky_json_data_zadanie.html">← 09_01</a>
+    <span class="nav-sep">|</span>
+    <a href="#prepojenie">1. VS Code ↔ GitHub</a>
+    <a href="#nacvik">2. Nácvik commitu</a>
+    <a href="#zaloha">3. Chytáky &amp; záloha</a>
+    <span class="nav-sep">|</span>
+    <a href="09_03_iteracia1_staticke_pdf_zadanie.html">Ďalej: 09_03 →</a>
+  </nav>
+
+  <main>
+    <section id="prepojenie">
+      <h1>Zadanie 09_02 — Napojenie VS Code na GitHub</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 2 zo 6</span>
+      </p>
+      <p>Toto nastavenie urobíš <strong>len raz na začiatku projektu</strong>. Postupuj presne podľa krokov A–D:</p>
+
+      <h3>Krok A — Overenie Gitu a nastavenie podpisu (terminál VS Code)</h3>
+      <p>Otvor priečinok <code>ponukovy-list</code> vo VS Code, otvor terminál (<code>Ctrl + `</code> alebo <em>Terminal → New Terminal</em>) a zadaj:</p>
+      <pre><code>git --version
+git config --global user.name "Tvoje Meno"
+git config --global user.email "tvoj-github-email@domena.sk"</code></pre>
+      <p><em>(Použi ten istý e-mail, pod ktorým máš vytvorený účet na GitHube. Git tým podpisuje tvoje commity.)</em></p>
+
+      <h3>Krok B — Prihlásenie do GitHubu vo VS Code</h3>
+      <ol>
+        <li>V ľavom dolnom rohu VS Code klikni na ikonu <strong>Accounts</strong> (panáčik v krúžku).</li>
+        <li><strong>POZOR na školskom PC:</strong> ak je tam prihlásený iný žiak, najprv sa <strong>odhlás</strong> (<em>Sign Out</em>)!</li>
+        <li>Klikni na <strong>Sign in with GitHub</strong> → otvorí sa prehliadač → prihlás sa do svojho GitHub účtu → klikni <em>Authorize Visual Studio Code</em> a potvrď návrat do VS Code.</li>
+      </ol>
+
+      <h3>Krok C — Pridanie súboru <code>.gitignore</code> (ešte pred 1. pushom)</h3>
+      <p>V koreni priečinka <code>ponukovy-list</code> vytvor súbor s názvom <code>.gitignore</code> (bodka na začiatku!) a zapíš doň:</p>
+      <pre><code>.venv/
+__pycache__/
+*.pyc
+.DS_Store</code></pre>
+
+      <h3>Krok D — Publikovanie priečinka na GitHub</h3>
+      <ol>
+        <li>V ľavom paneli VS Code klikni na ikonu <strong>Source Control</strong> (rozvetvená vetvička, skratka <code>Ctrl + Shift + G</code>).</li>
+        <li>Klikni na modré tlačidlo <strong>Publish to GitHub</strong> (ak vidíš najprv <em>Initialize Repository</em>, klikni najprv na to → napíš správu prvého commitu <code>priprava: inputs a .gitignore</code> → <em>Commit</em> → <em>Publish Branch</em>).</li>
+        <li>V lište hore vyber <strong>Publish to GitHub public repository</strong> (aby sa dal projekt skontrolovať) a potvrď názov <code>ponukovy-list</code>.</li>
+        <li>Po pár sekundách vpravo dole klikni na <strong>Open on GitHub</strong> — na webe musíš vidieť svoje súbory v <code>inputs/</code> a <code>.gitignore</code>.</li>
+      </ol>
+    </section>
+
+    <section id="nacvik">
+      <h2>2. Krátky nácvik: ako urobíš každý ďalší commit &amp; push</h2>
+      <div class="zadanie">
+        <strong>Vyskúšaj si 2. commit hneď teraz (nanečisto):</strong>
+        <ol>
+          <li>Pridaj do <code>inputs/cennik.csv</code> ešte 1 novú položku a súbor ulož (<code>Ctrl + S</code>).</li>
+          <li>Všimni si, že pri ikone <strong>Source Control</strong> vľavo sa objavilo číslo <code>1</code> (jedna zmena). Klikni na ňu.</li>
+          <li>Klikni na zmenený súbor <code>cennik.csv</code> — VS Code ti <strong>zelenou farbou</strong> ukáže presne riadok, ktorý si pridal (toto je <em>diff</em>).</li>
+          <li>Do poľa <em>Message</em> hore napíš: <code>doplnenie polozky do cennika</code> → klikni <strong>Commit</strong> → potom <strong>Sync Changes / Push</strong>.</li>
+          <li>Obnov stránku svojho repozitára na GitHube a klikni na <strong>Commits</strong> — vidíš tam už 2 kroky histórie!</li>
+        </ol>
+      </div>
+      <div class="good">
+        <strong>Ako to budeme robiť v ďalších hodinách s agentom:</strong><br>
+        Po každej funkčnej iterácii môžeš commit &amp; push urobiť buď ručne cez <em>Source Control</em> (ako teraz),
+        alebo požiadať agenta v termináli: <em>„Urob git commit so správou 'iteracia 1: ...' a pushni zmeny na GitHub.“</em>
+        Agent spustí tri príkazy: <code>git add .</code> → <code>git commit -m "..."</code> → <code>git push</code>.
+      </div>
+    </section>
+
+    <section id="zaloha">
+      <h2>3. Ak niečo nejde (chytáky &amp; záložný postup)</h2>
+      <div class="warn">
+        <strong>Ak push zlyhá s chybou oprávnení (403 / Permission denied):</strong><br>
+        Na školskom PC mohol ostať uložený GitHub účet predošlého žiaka. Otvor vo Windows ponuku Štart → vyhľadaj <strong>Credential Manager</strong> (Správca poverení) → <em>Windows Credentials</em> → nájdi záznam <code>git:https://github.com</code> a vymaž ho (<em>Remove</em>). Potom skús Push znova a prihlás sa svojím účtom.
+      </div>
+      <div class="warn">
+        <strong>Záložný manuálny postup (ak by na PC chýbal Git alebo blokovala sieť):</strong>
+        <ol>
+          <li>Otvor v prehliadači <a href="https://github.com" target="_blank">github.com</a> → vpravo hore <strong>+ → New repository</strong> → názov <code>ponukovy-list</code>, <strong>Public</strong> → <em>Create repository</em>.</li>
+          <li>Po každej iterácii v repozitári klikni na <strong>Add file → Upload files</strong>, pretiahni upravené súbory (<strong>nikdy nie <code>.venv</code>!</strong>), do poľa dole napíš správu commitu a klikni <strong>Commit changes</strong>.</li>
+        </ol>
+      </div>
+      <div class="pager">
+        <a href="09_01_tabulky_json_data_zadanie.html">← 09_01</a>
+        <a href="09_03_iteracia1_staticke_pdf_zadanie.html">Ďalšia hodina: 09_03 — Iterácia 1 (statické PDF) →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

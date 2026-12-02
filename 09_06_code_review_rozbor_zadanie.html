@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_06 — Ručné code review bez AI a odovzdanie</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .zadanie, .good { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    .good { background: #f0fdf4; border-left: 4px solid #16a34a; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_06</strong>
+    <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+    <span class="nav-sep">|</span>
+    <a href="#review">1. 3 úlohy bez AI</a>
+    <a href="#checklist">2. Finálny checklist</a>
+  </nav>
+
+  <main>
+    <section id="review">
+      <h1>Zadanie 09_06 — Ručné „Code review“ bez AI</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 6 zo 6</span>
+        <span class="badge">AI stupeň: 0 (bez AI)</span>
+      </p>
+      <p>
+        Budeme sa držať pravidla: <strong>nikdy neodovzdávaj kód, ktorému sám nerozumieš</strong> — aj keď ti ho pomohol napísať AI agent.
+        Zavri chat s agentom a over si, že sa vo vlastnom projekte vyznáš.
+      </p>
+
+      <div class="zadanie">
+        <strong>3 samostatné úlohy (bez pomoci AI):</strong>
+        <ol>
+          <li>
+            <strong>Orientácia v kóde:</strong> otvor <code>vygeneruj_ponuku.py</code> a nájdi presné čísla riadkov, kde sa:
+            <ul>
+              <li>registruje slovenský font <code>Arial</code>,</li>
+              <li>načítava <code>inputs/firma.json</code> a <code>inputs/cennik.csv</code>,</li>
+              <li>počíta zľava a DPH.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Ručný zásah do dizajnu a dát:</strong>
+            <ul>
+              <li>V kóde (<code>TableStyle</code> / farebná konštanta) zmeň ručne farbu hlavičky tabuľky na inú HEX farbu.</li>
+              <li>V <code>inputs/firma.json</code> zmeň <code>"sadzba_dph"</code> z <code>23</code> na <code>20</code>.</li>
+              <li>Spusti skript a over v novom PDF, že sa zmenila farba aj prepočet DPH.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Dôkaz oddelenia dát od kódu:</strong> pridaj do <code>inputs/cennik.csv</code> jednu novú položku s dĺžňami a mäkčeňmi (<code>č, š, ž, ť, ľ, ň</code>).
+            Spusti skript a over, že ju program automaticky ponúkne v termináli aj zobrazí v PDF <strong>bez jedinej úpravy v <code>.py</code> súbore</strong>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2>2. Finálny checklist pred odovzdaním odkazu na GitHub</h2>
+      <div class="good">
+        Skontroluj na svojom GitHub repozitári <code>ponukovy-list</code> každý z týchto bodov:
+        <ul>
+          <li>Repozitár je <strong>Public</strong> a obsahuje <code>.gitignore</code> (žiadne <code>.venv/</code> ani <code>__pycache__/</code>).</li>
+          <li>V záložke <strong>Commits</strong> sú vidieť aspoň 3–4 postupné kroky so zmysluplnými správami.</li>
+          <li>Na titulke repozitára sa pekne zobrazuje <code>README.md</code> a v repozitári je dopĺňaný <code>CHANGELOG.md</code>.</li>
+          <li>V priečinku <code>inputs/</code> sú striktne dátové súbory (<code>firma.json</code>, <code>cennik.csv</code>, <code>logo.png</code>) — žiadne dáta v <code>.md</code>.</li>
+          <li>V <code>vygeneruj_ponuku.py</code> je <code>reportlab</code> + <code>story</code> (nie <code>canvas</code>) a funkcie s <code>type hints</code>.</li>
+          <li>V <code>outputs/</code> je ukážkové PDF s funkčnou diakritikou, <code>€</code>, nezdeformovaným logom a správnym výpočtom zľavy a DPH.</li>
+        </ul>
+      </div>
+      <div class="pager">
+        <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+        <a href="09_01_tabulky_json_data_zadanie.html">Späť na začiatok: 09_01 →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
