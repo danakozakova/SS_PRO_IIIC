@@ -14,10 +14,11 @@
 
 ## 06 Sets
 
-## 09 
+## 07 Files
+
+## 08 Creating pdf
+
+## 09 Project - generating pdf via AI
 - 09_01_tabulky_json_data_zadanie.html
 
----
 
-NAHRAŤ:
-https://spstv-my.sharepoint.com/:f:/g/personal/dana_kozakova_strednaskolats_sk/IgBLcNFj7v5yRZJsDRRxBoK9AaL-8LZjE0t_pgT3AEvaDBk
