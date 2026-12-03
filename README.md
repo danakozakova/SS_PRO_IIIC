@@ -19,6 +19,6 @@
 ## 08 Creating pdf
 
 ## 09 Project - generating pdf via AI
-- 09_01_tabulky_json_data_zadanie.html
+- [09_01_tabulky_json_data_zadanie.html](danakozakova.github.io/SS_PRO_IIIC/09_01_tabulky_json_data_zadanie.html)
 
 
