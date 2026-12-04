@@ -21,3 +21,7 @@
 - [09_01_tabulky_json_data_zadanie.html](https://danakozakova.github.io/SS_PRO_IIIC/09_01_tabulky_json_data_zadanie.html)
 
 
+winget install --id Git.Git -e --source winget
+
+git --version
+
