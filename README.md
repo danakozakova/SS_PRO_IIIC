@@ -19,8 +19,8 @@
 
 ## 09 Project - generating pdf via AI
 - [09_01_tabulky_json_data_zadanie.html](https://danakozakova.github.io/SS_PRO_IIIC/09_01_tabulky_json_data_zadanie.html)
-- [09_02_vscode_github_verzovanie_zadanie.html](https://github.com/danakozakova/SS_PRO_IIIC/blob/main/09_02_vscode_github_verzovanie_zadanie.html)
-- [09_03_iteracia1_staticke_pdf_zadanie.html](https://github.com/danakozakova/SS_PRO_IIIC/blob/main/09_03_iteracia1_staticke_pdf_zadanie.html)
+- [09_02_vscode_github_verzovanie_zadanie.html](https://danakozakova.github.io/SS_PRO_IIIC/09_02_vscode_github_verzovanie_zadanie.html)
+- [09_03_iteracia1_staticke_pdf_zadanie.html](https://danakozakova.github.io/SS_PRO_IIIC/09_03_iteracia1_staticke_pdf_zadanie.html)
 
 ---
 
