@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadanie 09_06 — Iterácia 4: Dávkové spracovanie</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; font-size: 16px; }
+    nav { position: sticky; top: 0; z-index: 100; background: #1e1b4b; color: #f8fafc; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    nav strong { font-size: 0.98rem; margin-right: 8px; color: #ffffff; }
+    nav a { color: #c7d2fe; text-decoration: none; font-size: 0.88rem; padding: 4px 8px; border-radius: 6px; }
+    nav a:hover { background: #312e81; color: #ffffff; }
+    .nav-sep { color: #6366f1; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 26px 30px; margin-bottom: 24px; scroll-margin-top: 72px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    h1 { margin-top: 0; color: #1e1b4b; font-size: 1.8rem; line-height: 1.25; }
+    h2 { margin-top: 0; color: #312e81; font-size: 1.35rem; border-bottom: 2px solid #e0e7ff; padding-bottom: 6px; }
+    .badge { display: inline-block; background: #e0e7ff; color: #312e81; font-weight: 600; font-size: 0.82rem; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .warn, .zadanie { padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .pager { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 600; }
+    .pager a { color: #312e81; text-decoration: none; }
+    .pager a:hover { text-decoration: underline; }
+    @media print { nav, .pager { display: none; } body { background: #ffffff; } section { box-shadow: none; border: 1px solid #cbd5e1; } }
+    .commit { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 18px; border-radius: 8px; margin: 14px 0; }
+    .info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 8px; margin: 14px 0; }
+    h3 { color: #1e1b4b; font-size: 1.06rem; margin-top: 20px; margin-bottom: 8px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-family: "Cascadia Code", "Fira Code", Consolas, monospace; font-size: 0.88rem; line-height: 1.5; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Zadanie · 09_06</strong>
+    <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+    <span class="nav-sep">|</span>
+    <a href="#k1">1. Teraz vs. zmena</a>
+    <a href="#k2">2. Vzorová požiadavka</a>
+    <a href="#k3">3. Ako to bude fungovať</a>
+    <a href="#k4">4. Doplň zadanie.md</a>
+    <a href="#k5">5. Pripomienkovanie</a>
+    <a href="#k6">6. Generovanie</a>
+    <a href="#k7">7. Test &amp; commit</a>
+    <span class="nav-sep">|</span>
+    <a href="09_07_code_review_rozbor_zadanie.html">Ďalej: 09_07 →</a>
+  </nav>
+
+  <main>
+    <section id="k1">
+      <h1>Zadanie 09_06 — Iterácia 4: Dávkové spracovanie</h1>
+      <p>
+        <span class="badge">Programovanie (PRO)</span>
+        <span class="badge">Téma 09 · Hodina 6 zo 7</span>
+      </p>
+      <h2>Krok 1 — Čo program robí teraz a čo zmeníme</h2>
+      <ul>
+        <li><strong>Teraz:</strong> každú ponuku zadávaš v termináli cez <code>input()</code>, jednu po druhej.</li>
+        <li><strong>Chceme:</strong> požiadavky pripravíme vopred ako súbory v priečinku <code>TO_BE_PROCESSED/</code>. Program ich spracuje <strong>naraz</strong>, PDF uloží do <code>outputs/</code> a spracované súbory presunie do <code>GENERATED/</code>.</li>
+      </ul>
+    </section>
+
+    <section id="k2">
+      <h2>Krok 2 — Priprav vzorovú požiadavku</h2>
+      <ul>
+        <li>V <code>inputs/</code> (vedľa cenníka) vytvor súbor <code>VZOR_poziadavka.json</code> a skopíruj doň tento obsah:</li>
+      </ul>
+      <pre><code>{
+  "zakaznik": "Stavba Orava s.r.o.",
+  "oslovenie": "Vážený pán Novák",
+  "zlava": 10,
+  "polozky": [
+    {"cislo": 1, "mnozstvo": 1},
+    {"cislo": 4, "mnozstvo": 3},
+    {"cislo": 12, "mnozstvo": 5}
+  ]
+}</code></pre>
+      <ul>
+        <li><code>cislo</code> = poradie položky v cenníku (rovnaké číslo ako pri výbere v termináli), <code>mnozstvo</code> = počet kusov / jednotiek, <code>zlava</code> = zľava v %.</li>
+        <li>V koreni projektu vytvor priečinky <code>TO_BE_PROCESSED/</code> a <code>GENERATED/</code>.</li>
+        <li>Do <code>TO_BE_PROCESSED/</code> skopíruj vzor pod novým menom (napr. <code>stavba_orava.json</code>) a uprav ho pre svojho zákazníka. Priprav aspoň <strong>2 požiadavky</strong>.</li>
+      </ul>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
+    </section>
+
+    <section id="k3">
+      <h2>Krok 3 — Ako to bude fungovať</h2>
+      <ol>
+        <li>pri spustení program pozrie do <code>TO_BE_PROCESSED/</code>,</li>
+        <li>ak sú tam súbory <code>.json</code>, spracuje ich jeden po druhom: PDF uloží do <code>outputs/ponuka_&lt;zakaznik&gt;.pdf</code> a súbor presunie do <code>GENERATED/</code>,</li>
+        <li>ak je priečinok prázdny, program beží ako doteraz cez <code>input()</code>,</li>
+        <li>chybný súbor (neexistujúca položka, zľava mimo <code>0–50 %</code>, chýbajúci údaj) ostane v <code>TO_BE_PROCESSED/</code> — program vypíše chybu a pokračuje ďalším súborom,</li>
+        <li>o každom súbore zapíše riadok do <code>outputs/spracovanie.log</code>.</li>
+      </ol>
+      <h3>Takto vyzerá <code>outputs/spracovanie.log</code></h3>
+      <pre><code>2026-12-11 08:15:02 · chybna.json · CHYBA: položka 99 nie je v cenníku (1–12)
+2026-12-11 08:15:02 · kaviaren_lipa.json · OK → outputs/ponuka_kaviaren_lipa.pdf
+2026-12-11 08:15:03 · stavba_orava.json · OK → outputs/ponuka_stavba_orava_s_r_o.pdf</code></pre>
+    </section>
+
+    <section id="k4">
+      <h2>Krok 4 — Doplň <code>zadanie.md</code></h2>
+      <ul>
+        <li>Do <code>zadanie.md</code> doplň <strong>vlastnými slovami</strong> sekciu <code>## Iterácia 4 — Dávkové spracovanie</code> podľa krokov 1–3.</li>
+      </ul>
+    </section>
+
+    <section id="k5">
+      <h2>Krok 5 — Daj si zadanie pripomienkovať</h2>
+      <div class="zadanie">
+        <ol>
+          <li>Požiadaj agenta, nech si novú sekciu <em>Iterácia 4</em> v <code>zadanie.md</code> prečíta a <strong>najprv ho len posúdi</strong>: nech povie, čo je v poriadku, čo chýba alebo je nejasné a čo treba upresniť.</li>
+          <li>Odpovedz na jeho otázky a nechaj ho upraviť <code>zadanie.md</code> (alebo ho uprav sám). Na konci si <code>zadanie.md</code> prečítaj a skontroluj.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="k6">
+      <h2>Krok 6 — Nechaj vygenerovať</h2>
+      <ul>
+        <li>Až teraz nechaj agenta podľa <code>zadanie.md</code> implementovať Iteráciu 4.</li>
+        <li>Nech aktualizuje <code>README.md</code> (návod na dávkové spracovanie, priečinky <code>TO_BE_PROCESSED/</code> a <code>GENERATED/</code>, vzor <code>inputs/VZOR_poziadavka.json</code>) a zapíše <strong>Iteráciu 4</strong> do <code>CHANGELOG.md</code>.</li>
+      </ul>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
+    </section>
+
+    <section id="k7">
+      <h2>Krok 7 — Otestuj a ulož</h2>
+      <div class="zadanie">
+        Otestuj program <strong>sám v termináli</strong>:
+        <ol>
+          <li><strong>Test 1 (správne požiadavky):</strong> v <code>TO_BE_PROCESSED/</code> maj 2 správne požiadavky, spusti <code>vygeneruj_ponuku.py</code>. Over: 2 nové PDF v <code>outputs/</code>, oba súbory sú v <code>GENERATED/</code>, v logu 2 riadky <code>OK</code>. Otvor PDF a over množstvá aj súčty.</li>
+          <li><strong>Test 2 (chybná požiadavka):</strong> pridaj do <code>TO_BE_PROCESSED/</code> požiadavku s chybou (napr. <code>"cislo": 99</code> alebo <code>"zlava": 80</code>) a jednu správnu. Over: chybný súbor ostal v <code>TO_BE_PROCESSED/</code>, v logu je riadok <code>CHYBA</code> s dôvodom, správna požiadavka sa spracovala.</li>
+          <li><strong>Test 3 (prázdny priečinok):</strong> presuň chybný súbor preč, aby bol <code>TO_BE_PROCESSED/</code> prázdny, a spusti program — pýta sa cez <code>input()</code> ako v Iterácii 3.</li>
+        </ol>
+      </div>
+      <div class="warn">
+        <strong>Ak si našiel chybu:</strong> popíš agentovi presne, čo si pripravil a čo vyšlo zle (napr. <em>„Chybný súbor sa presunul do GENERATED, hoci v logu je CHYBA — má ostať v TO_BE_PROCESSED. Oprav to a zapíš do CHANGELOG.md.“</em>).
+      </div>
+      <h3>Uloženie Iterácie 4 na GitHub</h3>
+      <ul>
+        <li>Pozri si v <em>Source Control</em> vo VS Code (<em>diff</em>), čo agent v <code>vygeneruj_ponuku.py</code> pridal a zmenil.</li>
+        <li>Urob <strong>commit &amp; push</strong> so správou: <code>iteracia 4: zadanie.md + davkove spracovanie a log</code>.</li>
+      </ul>
+      <div class="pager">
+        <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+        <a href="09_07_code_review_rozbor_zadanie.html">Ďalšia hodina: 09_07 — Code review →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

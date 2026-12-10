@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zadanie 09_06 — Ručné code review bez AI a odovzdanie</title>
+  <title>Zadanie 09_07 — Ručné code review bez AI a odovzdanie</title>
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -32,21 +32,22 @@
 </head>
 <body>
   <nav>
-    <strong>Zadanie · 09_06</strong>
-    <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+    <strong>Zadanie · 09_07</strong>
+    <a href="09_06_iteracia4_davkove_spracovanie_zadanie.html">← 09_06</a>
     <span class="nav-sep">|</span>
-    <a href="#review">1. 3 úlohy bez AI</a>
-    <a href="#checklist">2. Finálny checklist</a>
+    <a href="#k1">1. 3 úlohy bez AI</a>
+    <a href="#k2">2. Finálny checklist</a>
   </nav>
 
   <main>
-    <section id="review">
-      <h1>Zadanie 09_06 — Ručné „Code review“ bez AI</h1>
+    <section id="k1">
+      <h1>Zadanie 09_07 — Ručné „Code review“ bez AI</h1>
       <p>
         <span class="badge">Programovanie (PRO)</span>
-        <span class="badge">Téma 09 · Hodina 6 zo 6</span>
+        <span class="badge">Téma 09 · Hodina 7 zo 7</span>
         <span class="badge">AI stupeň: 0 (bez AI)</span>
       </p>
+      <h2>1. Tri úlohy bez AI</h2>
       <p>
         Budeme sa držať pravidla: <strong>nikdy neodovzdávaj kód, ktorému sám nerozumieš</strong> — aj keď ti ho pomohol napísať AI agent.
         Zavri chat s agentom a over si, že sa vo vlastnom projekte vyznáš.
@@ -60,7 +61,9 @@
             <ul>
               <li>registruje slovenský font <code>Arial</code>,</li>
               <li>načítava <code>inputs/firma.json</code> a <code>inputs/cennik.csv</code>,</li>
-              <li>počíta zľava a DPH.</li>
+              <li>počíta zľava a DPH,</li>
+              <li>presúva spracovaný súbor do <code>GENERATED/</code>,</li>
+              <li>zapisuje riadok do <code>outputs/spracovanie.log</code>.</li>
             </ul>
           </li>
           <li>
@@ -79,7 +82,7 @@
       </div>
     </section>
 
-    <section id="checklist">
+    <section id="k2">
       <h2>2. Finálny checklist pred odovzdaním odkazu na GitHub</h2>
       <div class="good">
         Skontroluj na svojom GitHub repozitári <code>ponukovy-list</code> každý z týchto bodov:
@@ -90,10 +93,12 @@
           <li>V priečinku <code>inputs/</code> sú striktne dátové súbory (<code>firma.json</code>, <code>cennik.csv</code>, <code>logo.png</code>) — žiadne dáta v <code>.md</code>.</li>
           <li>V <code>vygeneruj_ponuku.py</code> je <code>reportlab</code> + <code>story</code> (nie <code>canvas</code>) a funkcie s <code>type hints</code>.</li>
           <li>V <code>outputs/</code> je ukážkové PDF s funkčnou diakritikou, <code>€</code>, nezdeformovaným logom a správnym výpočtom zľavy a DPH.</li>
+          <li>Dávkové spracovanie funguje: požiadavky z <code>TO_BE_PROCESSED/</code> sa spracujú do <code>outputs/</code> a presunú do <code>GENERATED/</code>, v <code>outputs/spracovanie.log</code> je záznam o každom súbore.</li>
+          <li>V repe je <code>zadanie.md</code> so všetkými 4 iteráciami.</li>
         </ul>
       </div>
       <div class="pager">
-        <a href="09_05_iteracia3_odolnost_mnozstva_zadanie.html">← 09_05</a>
+        <a href="09_06_iteracia4_davkove_spracovanie_zadanie.html">← 09_06</a>
         <a href="09_01_tabulky_json_data_zadanie.html">Späť na začiatok: 09_01 →</a>
       </div>
     </section>

@@ -23,6 +23,7 @@
     .info { background: #eff6ff; border-left: 4px solid #3b82f6; }
     .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
     .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    .commit { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 18px; border-radius: 8px; margin: 14px 0; }
     code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
@@ -37,35 +38,42 @@
     <strong>Zadanie · 09_03</strong>
     <a href="09_02_vscode_github_verzovanie_zadanie.html">← 09_02</a>
     <span class="nav-sep">|</span>
-    <a href="#poziadavky">1. Checklist pre agenta</a>
-    <a href="#kontrola">2. Vizuálna kontrola</a>
-    <a href="#commit">3. Commit &amp; push</a>
+    <a href="#k1">1. Napíš zadanie.md</a>
+    <a href="#k2">2. Pripomienkovanie</a>
+    <a href="#k3">3. Generovanie</a>
+    <a href="#k4">4. Kontrola PDF</a>
+    <a href="#k5">5. Dokumentácia</a>
+    <a href="#k6">6. Commit &amp; push</a>
     <span class="nav-sep">|</span>
     <a href="09_04_iteracia2_interaktivny_vyber_zadanie.html">Ďalej: 09_04 →</a>
   </nav>
 
   <main>
-    <section id="poziadavky">
+    <section id="k1">
       <h1>Zadanie 09_03 — Iterácia 1: Statické PDF (MVP)</h1>
       <p>
         <span class="badge">Programovanie (PRO)</span>
-        <span class="badge">Téma 09 · Hodina 3 zo 6</span>
+        <span class="badge">Téma 09 · Hodina 3 zo 7</span>
       </p>
+      <h2>1. Napíš <code>zadanie.md</code></h2>
       <div class="info">
-        <strong>Bez copy-paste:</strong> napíš agentovi zadanie na vytvorenie <code>vygeneruj_ponuku.py</code> <strong>vlastnými slovami po bodoch</strong> a postráž si všetky 4 oblasti nižšie.
+        V projekte si vytvor súbor <code>zadanie.md</code> a do neho <strong>vlastnými slovami po bodoch</strong> zapíš 3 oblasti nižšie.
+        Agentovi potom stačí povedať (tiež vlastnými slovami), nech <code>vygeneruj_ponuku.py</code> naprogramuje podľa <code>zadanie.md</code> — najprv nech zadanie skontroluje, až potom programuje (kroky 2 a 3).
+        Súbor <code>zadanie.md</code> sa verzuje spolu s kódom — je to tvoja špecifikácia.
       </div>
+      <p>Štruktúra <code>zadanie.md</code> — sekcia <code>## Iterácia 1 — Statické PDF (MVP)</code> s troma podsekciami:</p>
 
       <h3>A. Vstupy a výstup</h3>
       <ul>
         <li>Všetky dáta čítaj striktne z <code>inputs/</code>: <code>inputs/firma.json</code>, <code>inputs/cennik.csv</code> a <code>inputs/logo.png</code>.</li>
-        <li>Zatiaľ <strong>bez <code>input()</code></strong>: použi všetky položky z cenníka a ukážkového zákazníka priamo v kóde (napr. <em>Testovací zákazník</em>, oslovenie <em>Vážený zákazník</em>, zľava <code>10 %</code>).</li>
+        <li>Zatiaľ <strong>napevno v kóde</strong>: použi všetky položky z cenníka a ukážkového zákazníka priamo v kóde (napr. <em>Testovací zákazník</em>, oslovenie <em>Vážený zákazník</em>, zľava <code>10 %</code>).</li>
         <li>Výsledné PDF ulož do <code>outputs/ponuka_test.pdf</code>.</li>
       </ul>
 
       <h3>B. Technické pravidlá (aby bol kód čistý a čitateľný)</h3>
       <ul>
-        <li>Použi výhradne knižnicu <code>reportlab</code> cez <strong><code>story</code></strong> (<code>SimpleDocTemplate</code>, <code>Paragraph</code>, <code>Spacer</code>, <code>Image</code>, <code>Table</code>, <code>TableStyle</code>) — <strong>nepoužívaj <code>canvas</code></strong>.</li>
-        <li>Dáta načítaj zabudovanými modulmi <code>json</code> a <code>csv</code> (UTF-8), <strong>bez <code>pandas</code></strong> a bez čítania dát z <code>.md</code> súborov.</li>
+        <li>Použi výhradne knižnicu <code>reportlab</code> cez <strong><code>story</code></strong> (<code>SimpleDocTemplate</code>, <code>Paragraph</code>, <code>Spacer</code>, <code>Image</code>, <code>Table</code>, <code>TableStyle</code>).</li>
+        <li>Dáta načítaj <strong>výhradne</strong> zabudovanými modulmi <code>json</code> a <code>csv</code> (UTF-8), priamo zo súborov v <code>inputs/</code>.</li>
         <li>Zaregistruj celú rodinu fontov <strong><code>Arial</code></strong> (<code>registerFontFamily</code>), aby fungovala slovenská diakritika (<code>č, š, ž, ť, ľ, ň</code>) aj znak <code>€</code>.</li>
         <li>Rozdeľ kód do prehľadných funkcií s <code>type hints</code> a slovenskými komentármi: <code>registruj_fonty</code>, <code>nacitaj_firmu</code>, <code>nacitaj_cennik</code>, <code>vytvor_tabulku</code>, <code>vygeneruj_pdf</code>.</li>
       </ul>
@@ -78,36 +86,66 @@
         <li><strong>Päta:</strong> záverečná poznámka z <code>firma.json</code>.</li>
       </ul>
 
-      <h3>D. Dokumentácia projektu</h3>
-      <ul>
-        <li>Nech agent vytvorí <code>README.md</code> s popisom celého projektu (cieľ, štruktúra <code>inputs/</code> a <code>outputs/</code>, návod na spustenie, poznámka k neskoršej výmene <code>inputs/logo.png</code>).</li>
-        <li>Nech vytvorí <code>CHANGELOG.md</code> a zapíše prvý záznam pre <strong>Iteráciu 1</strong> (čo vytvoril).</li>
-        <li>Nech skript rovno spustí a overí, že <code>outputs/ponuka_test.pdf</code> vzniklo bez chýb.</li>
-      </ul>
+
     </section>
 
-    <section id="kontrola">
-      <h2>2. Vizuálna kontrola PDF a opravy s agentom</h2>
+    <section id="k2">
+      <h2>2. Daj si zadanie pripomienkovať</h2>
+      <div class="zadanie">
+        <ol>
+          <li>Požiadaj agenta, nech si <code>zadanie.md</code> prečíta a <strong>najprv ho len posúdi</strong>: nech povie, čo je v poriadku, čo chýba alebo je nejasné a čo treba upresniť.</li>
+          <li>Odpovedz na jeho otázky a nechaj ho upraviť <code>zadanie.md</code> (alebo ho uprav sám). Na konci si <code>zadanie.md</code> prečítaj a skontroluj.</li>
+          <li><em>Voliteľne:</em> prilož agentovi skicu rozloženia ponuky (napr. fotku nákresu na papieri) alebo vzor / šablónu, ako by ponuka mohla vyzerať.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="k3">
+      <h2>3. Nechaj vygenerovať</h2>
+      <ul>
+        <li>Až teraz nechaj agenta podľa <code>zadanie.md</code> vygenerovať <code>vygeneruj_ponuku.py</code>, spustiť ho a overiť, že <code>outputs/ponuka_test.pdf</code> vzniklo bez chýb.</li>
+      </ul>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
+    </section>
+
+    <section id="k4">
+      <h2>4. Vizuálna kontrola PDF a dolaďovanie</h2>
       <div class="zadanie">
         Otvor vygenerované <code>outputs/ponuka_test.pdf</code> a skontroluj každý bod:
         <ol>
-          <li>Zobrazujú sa správne všetky písmená s diakritikou (<code>č, š, ž, ť, ľ, ň</code>) aj znak <code>€</code> (žiadne čierne štvorčeky)?</li>
-          <li>Je logo pekne proporcionálne (nie je stlačené ani natiahnuté)?</li>
-          <li>Zalamujú sa dlhé popisy v tabuľke na viac riadkov bez pretekania?</li>
+          <li>Zobrazujú sa správne všetky písmená s diakritikou (<code>č, š, ž, ť, ľ, ň</code>) aj znak <code>€</code>?</li>
+          <li>Má logo zachovaný pomer strán?</li>
+          <li>Zalamujú sa dlhé popisy v tabuľke na viac riadkov?</li>
           <li>Sú ceny zarovnané doprava a sedia súčty (medzisúčet, zľava, DPH, celkom)?</li>
-          <li>Obsahuje <code>vygeneruj_ponuku.py</code> naozaj <code>SimpleDocTemplate</code> a <code>story</code> (nie <code>canvas</code>)?</li>
+          <li>Obsahuje <code>vygeneruj_ponuku.py</code> naozaj <code>SimpleDocTemplate</code> a <code>story</code>?</li>
         </ol>
       </div>
       <div class="warn">
         <strong>Našiel si chybu?</strong> Napíš agentovi presne, <em>čo vidíš v PDF</em> a <em>ako to chceš mať</em>
         (napr. <em>„Text v stĺpci Popis preteká do ďalšieho stĺpca — zabaľ ho do Paragraph a zväčši šírku prvého stĺpca. Opravu zapíš aj do CHANGELOG.md.“</em>).
       </div>
+      <div class="info">
+        <strong>Dolaďuj po malých krokoch:</strong> napr. <em>„logo zmenši na polovicu“</em>, <em>„tabuľku posuň nižšie“</em>, <em>„hlavičku tabuľky daj tmavomodrú“</em> — po každej zmene PDF znova vygeneruj a pozri.
+      </div>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
     </section>
 
-    <section id="commit">
-      <h2>3. Uloženie Iterácie 1 na GitHub</h2>
+    <section id="k5">
+      <h2>5. Dokumentácia projektu</h2>
       <ul>
-        <li>Urob <strong>commit &amp; push</strong> so správou: <code>iteracia 1: zakladne PDF z inputs + README a CHANGELOG</code>.</li>
+        <li>Nech agent vytvorí <code>README.md</code> s popisom celého projektu (cieľ, štruktúra <code>inputs/</code> a <code>outputs/</code>, návod na spustenie, poznámka k neskoršej výmene <code>inputs/logo.png</code>).</li>
+        <li><strong>Nech vytvorí <code>CHANGELOG.md</code> a zapíše prvý záznam pre Iteráciu 1 (čo vytvoril).</strong></li>
+      </ul>
+      <div class="warn">
+        <strong><code>CHANGELOG.md</code> je dôležitý súbor projektu:</strong> po každej zmene, aj po každej oprave s agentom, do neho pribudne záznam: čo sa zmenilo a prečo. Podľa neho sa ty aj agent zorientujete, čo je už hotové. Kontroluje sa aj pri hodnotení repozitára.
+      </div>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
+    </section>
+
+    <section id="k6">
+      <h2>6. Uloženie Iterácie 1 na GitHub</h2>
+      <ul>
+        <li>Urob <strong>commit &amp; push</strong> so správou: <code>iteracia 1: zadanie.md + zakladne PDF z inputs + README a CHANGELOG</code>.</li>
         <li>Otvor svoj GitHub v prehliadači a over, že <code>README.md</code> sa pekne zobrazuje ako titulná stránka repozitára.</li>
       </ul>
       <div class="pager">

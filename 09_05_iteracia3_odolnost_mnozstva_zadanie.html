@@ -22,6 +22,7 @@
     .info { background: #eff6ff; border-left: 4px solid #3b82f6; }
     .warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
     .zadanie { background: #eef2ff; border-left: 4px solid #4f46e5; }
+    .commit { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 18px; border-radius: 8px; margin: 14px 0; }
     code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 6px; }
@@ -36,32 +37,52 @@
     <strong>Zadanie · 09_05</strong>
     <a href="09_04_iteracia2_interaktivny_vyber_zadanie.html">← 09_04</a>
     <span class="nav-sep">|</span>
-    <a href="#poziadavky">1. Čo zadať agentovi</a>
-    <a href="#stres">2. „Rozbi“ vlastný program</a>
-    <a href="#bonus">3. Výhľad</a>
+    <a href="#k1">1. Doplň zadanie.md</a>
+    <a href="#k2">2. Pripomienkovanie</a>
+    <a href="#k3">3. Generovanie</a>
+    <a href="#stres">4. „Rozbi“ vlastný program</a>
     <span class="nav-sep">|</span>
-    <a href="09_06_code_review_rozbor_zadanie.html">Ďalej: 09_06 →</a>
+    <a href="09_06_iteracia4_davkove_spracovanie_zadanie.html">Ďalej: 09_06 →</a>
   </nav>
 
   <main>
-    <section id="poziadavky">
+    <section id="k1">
       <h1>Zadanie 09_05 — Iterácia 3: Odolnosť, množstvá a ukážkové PDF</h1>
       <p>
         <span class="badge">Programovanie (PRO)</span>
-        <span class="badge">Téma 09 · Hodina 5 zo 6</span>
+        <span class="badge">Téma 09 · Hodina 5 zo 7</span>
       </p>
-      <p>Požiadaj agenta <strong>vlastnými slovami</strong> o tieto vylepšenia:</p>
+      <h2>1. Doplň <code>zadanie.md</code></h2>
+      <p>Do <code>zadanie.md</code> doplň <strong>vlastnými slovami</strong> novú sekciu <code>## Iterácia 3 — Odolnosť, množstvá a ukážkové PDF</code> s týmito vylepšeniami:</p>
       <ul>
-        <li><strong>Validácia vstupov (odolnosť):</strong> ak používateľ zadá neexistujúce číslo položky (napr. <code>99</code>), prázdny výber, text namiesto čísla (<code>abc</code>) alebo zľavu mimo <code>0–50 %</code>, program nesmie spadnúť (žiadny <code>ValueError</code>) — slušne vypíše chybu a opýta sa znova.</li>
+        <li><strong>Validácia vstupov (odolnosť):</strong> ak používateľ zadá neexistujúce číslo položky (napr. <code>99</code>), prázdny výber, text namiesto čísla (<code>abc</code>) alebo zľavu mimo <code>0–50 %</code>, program pokračuje: slušne vypíše chybu a opýta sa znova.</li>
         <li><strong>Množstvá položiek:</strong> pri každej vybranej položke sa program opýta na počet kusov/jednotiek (stlačenie Enter = predvolene <code>1</code>; kladné celé číslo).</li>
         <li><strong>Rozšírená tabuľka v PDF:</strong> doplň stĺpce <em>Množstvo</em> (<code>Mn.</code>) a <em>Spolu bez DPH</em> (cena/j. × množstvo), uprav šírky stĺpcov tak, aby sa všetko pekne zmestilo na šírku A4.</li>
         <li><strong>Ukážkové PDF na GitHub:</strong> vygeneruj jedno reprezentatívne PDF do <code>outputs/ukazka_ponuky.pdf</code> (aspoň 3 položky s rôznymi množstvami a zľavou 10 %), aby bolo viditeľné priamo v repozitári.</li>
-        <li><strong>Dokumentácia:</strong> aktualizuj <code>README.md</code> a zapíš <strong>Iteráciu 3</strong> do <code>CHANGELOG.md</code>.</li>
       </ul>
     </section>
 
+    <section id="k2">
+      <h2>2. Daj si zadanie pripomienkovať</h2>
+      <div class="zadanie">
+        <ol>
+          <li>Požiadaj agenta, nech si novú sekciu <em>Iterácia 3</em> v <code>zadanie.md</code> prečíta a <strong>najprv ho len posúdi</strong>: nech povie, čo je v poriadku, čo chýba alebo je nejasné a čo treba upresniť.</li>
+          <li>Odpovedz na jeho otázky a nechaj ho upraviť <code>zadanie.md</code> (alebo ho uprav sám). Na konci si <code>zadanie.md</code> prečítaj a skontroluj.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="k3">
+      <h2>3. Nechaj vygenerovať</h2>
+      <ul>
+        <li>Až teraz nechaj agenta podľa <code>zadanie.md</code> implementovať Iteráciu 3.</li>
+        <li>Nech aktualizuje <code>README.md</code> a zapíše <strong>Iteráciu 3</strong> do <code>CHANGELOG.md</code>.</li>
+      </ul>
+      <div class="commit"><strong>Commit:</strong> ak verzia funguje, commitni ju.</div>
+    </section>
+
     <section id="stres">
-      <h2>2. Otestuj odolnosť („pokús sa program rozbiť“)</h2>
+      <h2>4. Otestuj odolnosť („pokús sa program rozbiť“)</h2>
       <div class="zadanie">
         Spusti <code>vygeneruj_ponuku.py</code> v termináli a zámerne zadaj zlé vstupy:
         <ol>
@@ -73,23 +94,14 @@
       </div>
       <div class="warn">
         <strong>Commit &amp; push Iterácie 3:</strong> uisti sa, že <code>outputs/ukazka_ponuky.pdf</code> je v repozitári a urob commit so správou
-        <code>iteracia 3: validacia vstupov, mnozstva a ukazkove PDF</code>.
-      </div>
-    </section>
-
-    <section id="bonus">
-      <h2>3. Výhľad pre najrýchlejších (dávkové spracovanie)</h2>
-      <div class="info">
-        <strong>Kam sa dá aplikácia posunúť nabudúce:</strong><br>
-        Ak by si potreboval generovať ponuky alebo faktúry hromadne bez ručného vyťukovania v termináli,
-        dá sa pridať priečinok <code>TO_BE_PROCESSED/</code> — skript vždy skontroluje, aké nové požiadavky v ňom čakajú,
-        vygeneruje z nich PDF do <code>outputs/</code> a spracovaný vstupný súbor automaticky presunie do priečinka <code>GENERATED/</code>.
+        <code>iteracia 3: zadanie.md + validacia vstupov, mnozstva a ukazkove PDF</code>.
       </div>
       <div class="pager">
         <a href="09_04_iteracia2_interaktivny_vyber_zadanie.html">← 09_04</a>
-        <a href="09_06_code_review_rozbor_zadanie.html">Ďalšia hodina: 09_06 — Code review bez AI →</a>
+        <a href="09_06_iteracia4_davkove_spracovanie_zadanie.html">Ďalšia hodina: 09_06 — Iterácia 4 →</a>
       </div>
     </section>
+
   </main>
 </body>
 </html>

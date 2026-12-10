@@ -9,5 +9,6 @@
 09_03_iteracia1_staticke_pdf_zadanie.html
 09_04_iteracia2_interaktivny_vyber_zadanie.html
 09_05_iteracia3_odolnost_mnozstva_zadanie.html
-09_06_code_review_rozbor_zadanie.html
+09_06_iteracia4_davkove_spracovanie_zadanie.html
+09_07_code_review_rozbor_zadanie.html
 invoices_data.json
